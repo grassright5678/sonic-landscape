@@ -18,8 +18,8 @@ def generate_lsystem(n_iter):
     return result
 
 def process_audio_and_draw(audio_path):
-    # 1. Librosa 提取特征
-    y, sr = librosa.load(audio_path, sr=None)
+    # 1. Librosa 提取特征：限制最大 5 秒，降低采样率到 22050Hz，极大减少内存压力
+    y, sr = librosa.load(audio_path, sr=22050, duration=5.0)
     
     # 提取 RMS (音量), Spectral Centroid (频谱质心), Pitch (音高)
     rms = librosa.feature.rms(y=y)[0]
@@ -171,4 +171,5 @@ def process_audio():
             os.remove(filepath)
 
 if __name__ == '__main__':
+
     app.run(host='0.0.0.0', port=5000, debug=True)
